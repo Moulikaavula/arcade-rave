@@ -5350,7 +5350,7 @@ const boot=()=>{
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(boot,0));else setTimeout(boot,0);
 
 /* 4) PWA: service worker (needs http/https) */
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){let reloadedForUpdate=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloadedForUpdate){reloadedForUpdate=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 })();
 </script>
 
