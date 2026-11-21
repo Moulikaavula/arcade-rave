@@ -1,15 +1,33 @@
-/* Arcade Rave service worker: offline play, fast repeat loads. Bump VERSION when you deploy a big update. */
-const VERSION='arcade-rave-v6';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png','favicon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSION).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return; /* leave Supabase/CDN alone */
-  /* stale-while-revalidate; ignoreSearch so ?c= challenge links still hit the cached page */
-  e.respondWith(caches.open(VERSION).then(async c=>{
-    const hit=await c.match(r,{ignoreSearch:true});
-    const net=fetch(r).then(res=>{if(res&&res.ok)c.put(r.mode==='navigate'?'index.html':r,res.clone());return res}).catch(()=>hit);
-    return hit||net;
-  }));
+/* Arcade Rave service worker.
+   Always tries the network first, so every visit gets the latest files.
+   The saved copy is only used when the phone or computer is offline.
+   Nothing here needs a version bump when the site changes. */
+const CACHE = 'arcade-rave-live';
+
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  if (new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const fresh = await fetch(req, { cache: 'no-cache' });
+      if (fresh.ok && fresh.type === 'basic') cache.put(req, fresh.clone());
+      return fresh;
+    } catch (err) {
+      const saved = await cache.match(req);
+      if (saved) return saved;
+      throw err;
+    }
+  })());
 });
