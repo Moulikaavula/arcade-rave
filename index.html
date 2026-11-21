@@ -564,6 +564,7 @@ body.playing #st #hn{margin:4px 0 0;font-size:13px;line-height:1.35}
 @media (prefers-reduced-motion:reduce){#by b,.prompt-by::after{animation:none}}
 </style>
 <style id="gp-css">.gp-focus{outline:3px solid #2bffea!important;outline-offset:3px!important;box-shadow:0 0 18px #2bffea88!important}</style>
+<style id="dock-compact">#arc-dock .chip{font:700 11px system-ui,sans-serif;padding:4px 9px;min-height:0;line-height:1.2}#arc-dock{gap:6px}</style>
 </head>
 <body><canvas id="bg" aria-hidden="true"></canvas>
 <script>
@@ -3285,13 +3286,18 @@ function stroop(el,hud){
 const ODD_PAIRS=[['🐶','🐕'],['🍩','🍪'],['🔵','🟢'],['⭐','🌟'],['😀','😃'],['🦋','🐛'],['🌙','🌛'],['🍎','🍏']];
 const ODD_GROUPS=[['🐶','🐕','🐩','🐺','🦊'],['🍩','🍪','🥯','🥮','🍥'],['🔵','🟢','🟣','🔷','🔹'],['⭐','🌟','✨','💫','⚡'],['😀','😃','😄','😁','😆','🙂'],['🦋','🐛','🐝','🐞','🪲'],['🌙','🌛','🌜','🌝','🌚'],['🍎','🍏','🍒','🍓','🍑'],['🟥','🟧','🟨','🟩','🟦'],['❤️','🧡','💛','💚','💙'],['☀️','🌤️','⛅','🌥️','☁️'],['🌑','🌒','🌓','🌔','🌕']];
 function oddone(el,hud){
-  let dead=0,round=0,sc=0,strikes=0;const ROUNDS=10,N=[4,4,5][DF],MAX=[3,2,2][DF];
+  let dead=0,round=0,sc=0,strikes=0;const ROUNDS=15,N=[4,4,5][DF],MAX=[3,2,2][DF];
+  const used=new Set();
+  /* every round uses two symbols that have not appeared earlier in this game */
+  const freshPair=()=>{const pools=ODD_GROUPS.map(g=>g.filter(x=>!used.has(x))).filter(g=>g.length>=2);
+    const pool=pools.length?pools:[ODD_GROUPS.flat().filter(x=>!used.has(x))];
+    const g=[...pool[Math.random()*pool.length|0]].sort(()=>Math.random()-.5);used.add(g[0]);used.add(g[1]);return[g[0],g[1]]};
   const grid=q(el,'display:grid;gap:8px;justify-content:center;margin:12px auto');
   grid.style.gridTemplateColumns='repeat('+N+',56px)';
   const info=q(el,'text-align:center;color:#b7a8e8;font-weight:700');
   const play=()=>{
     if(dead)return;
-    grid.innerHTML='';const grp=[...pick(ODD_GROUPS)].sort(()=>Math.random()-.5);const a=grp[0],b=grp[1];const odd=ri(0,N*N-1);
+    grid.innerHTML='';const [a,b]=freshPair();const odd=ri(0,N*N-1);
     for(let i=0;i<N*N;i++){const cell=bt(i===odd?b:a,()=>{if(dead)return;
       if(i===odd){sc++;beep(700,.05);round++;if(round>=ROUNDS){dead=1;hud('Done! Score '+sc+'/'+ROUNDS);return}play()}
       else{strikes++;beep(180,.12,'sawtooth');if(strikes>=MAX){dead=1;hud('Game over · Score '+sc);return}play()}});
@@ -3721,7 +3727,7 @@ const NEW20=[
  {id:'typerain',n:'Type rain',i:'⌨️',d:'🆕 Type the falling words before they land.',h:'Type a falling word to clear it. Miss several and it’s over. Backspace fixes typos.',f:typerain,k:0,cat:'classics'},
  {id:'quickmath',n:'Quick math',i:'➕',d:'🆕 Solve as many sums as you can.',h:'Type the answer; it submits automatically when correct. Score is correct answers.',f:quickmath,k:0,cat:'classics'},
  {id:'stroop',n:'Stroop colours',i:'🎨',d:'🆕 Tap the ink colour, not the word.',h:'The word says one colour, but it is printed in another. Tap the ink colour. Wrong taps cost a point.',f:stroop,k:0,cat:'classics'},
- {id:'oddone',n:'Odd one out',i:'🔍',d:'🆕 Spot the different emoji fast.',h:'Find the odd emoji in the grid. Three strikes and you’re out. 10 rounds.',f:oddone,k:0,cat:'classics'},
+ {id:'oddone',n:'Odd one out',i:'🔍',d:'🆕 Spot the different emoji fast.',h:'Find the odd emoji in the grid. Three strikes and you’re out. 15 rounds, and every round uses new symbols.',f:oddone,k:0,cat:'classics'},
  {id:'reaction',n:'Reaction duel',i:'⚡',d:'🆕 How fast are your reflexes?',h:'Wait for the box to turn green, then click. Clicking early restarts the round. Five rounds, lowest average wins.',f:reaction,k:0,cat:'classics'},
  {id:'bullet',n:'Bullet hell',i:'🔴',d:'🆕 Dodge the pink bullets as long as you can.',h:'Drag or use the arrow keys. Survive as long as possible; score is seconds survived.',f:bullet,k:1,cat:'action'},
  {id:'ski',n:'Ski slalom',i:'⛷️',d:'🆕 Thread the gaps down the mountain.',h:'Steer through the gaps in the pink walls. Each gate passed scores; hitting a wall ends the run.',f:ski,k:1,cat:'action'},
@@ -5565,7 +5571,7 @@ const status=()=>{const S=readS(),t=dayKey(),n=S.n||0;
   return{s:'wait',n};};
 
 const btn=document.createElement('button');btn.type='button';btn.id='daily-btn';
-btn.style.cssText='cursor:pointer;font:600 10px system-ui;border:1px solid #ffe62b66;background:#1a1040;color:#ffe62b;padding:4px 8px;border-radius:999px;line-height:1.2';
+btn.style.cssText='cursor:pointer;font:600 10px system-ui;border:1px solid #ffe62b66;background:#1a1040;color:#ffe62b;padding:3px 7px;border-radius:999px;line-height:1.2';
 const dock=document.getElementById('arc-dock');if(dock)dock.append(btn);
 const paint=()=>{const st=status();
   if(st.s==='ready'){btn.textContent='🎁 Claim day '+st.n+' reward';btn.disabled=false}
@@ -5729,6 +5735,41 @@ function tick(now){
 addEventListener('gamepadconnected',e=>{toast('🎮 '+((e.gamepad.id||'Controller').split('(')[0].trim().slice(0,28))+' connected');sbtn.style.display=''});
 addEventListener('gamepaddisconnected',()=>{DIR.forEach(a=>{if(prev[a])stopDir(a);prev[a]=false});toast('🎮 Controller disconnected')});
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* ---- Share your score + Continue your last game ---- */
+(function(){
+const LAST='arcade-last';
+const getLast=()=>{try{return localStorage.getItem(LAST)||''}catch(e){return''}};
+const toast=m=>{const tc=document.getElementById('tc');if(!tc)return;const d=document.createElement('div');d.className='tt';d.textContent=m;tc.append(d);setTimeout(()=>d.remove(),2600)};
+
+/* remember the last game the player started */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button.t[data-n]');
+  if(t){try{localStorage.setItem(LAST,t.querySelector('b').textContent)}catch(x){}}},true);
+
+/* Continue chip in the menu */
+const chip=document.createElement('button');chip.type='button';chip.id='last-chip';chip.className='chip';
+chip.style.cssText='cursor:pointer;margin:0 0 10px;font:700 13px system-ui,sans-serif;color:#e8e0ff;background:rgba(18,10,36,.88);border:1.5px solid #9d6bff;border-radius:999px;padding:7px 12px;min-height:36px;box-shadow:0 0 12px rgba(157,107,255,.25);-webkit-appearance:none;appearance:none';
+const paint=()=>{const n=getLast();chip.hidden=!n||document.body.classList.contains('playing');chip.textContent='▶ Continue: '+n};
+chip.onclick=()=>{const n=getLast();const t=[...document.querySelectorAll('button.t[data-n]')].find(x=>x.querySelector('b').textContent===n);if(t)t.click()};
+const vt=document.getElementById('vault-tools');if(vt)vt.before(chip);
+new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('click',()=>setTimeout(paint,80),true);
+addEventListener('load',paint);paint();
+
+/* Share button on the end-of-game screen (every game) */
+const share=text=>{const url=location.href.split('#')[0];
+  if(navigator.share){navigator.share({title:'Arcade Rave',text,url}).catch(()=>{});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+' '+url).then(()=>toast('📋 Copied! Send it to a friend')).catch(()=>toast('Could not copy'))}
+  else toast('Sharing is not supported here');};
+const ar=document.getElementById('ar');
+if(ar)new MutationObserver(()=>{const o=ar.querySelector('.ov');if(!o||o.dataset.sh)return;o.dataset.sh='1';
+  const gm=((document.getElementById('gt')||{}).textContent||'a game').trim();
+  const res=((o.querySelector('p')||{}).textContent||'').trim();
+  const sb=document.createElement('button');sb.type='button';sb.className='b o';sb.textContent='📤 Share score';
+  sb.onclick=()=>share('I just played '+gm+' on Arcade Rave: '+res+'. Can you beat it?');
+  o.append(sb)}).observe(ar,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
