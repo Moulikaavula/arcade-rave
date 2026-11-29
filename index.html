@@ -487,6 +487,7 @@ button#lite[aria-pressed="true"]{border-color:#2bffea;box-shadow:0 0 12px #2bffe
 body.playing #st{padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 body.playing #st .bar{margin-bottom:6px}
 body.playing #st #hn{margin:4px 0 0;font-size:13px;line-height:1.35}
+</style>
 <style id="arc-end-css">
 .ov.arc-end{border:2px solid var(--tl,#2bffea)!important;max-width:min(92vw,420px)}
 .ov.arc-end .arc-hint{font:600 12px system-ui;color:#b7a8e8;opacity:.85;margin:6px 0 0}
@@ -580,6 +581,48 @@ html.ipad .t i{animation:none!important}
 html.ipad #gc,html.ipad #fx{display:none!important;pointer-events:none!important}
 html.ipad button,html.ipad .t,html.ipad select,html.ipad a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(43,255,234,.18)}
 html.ipad body:not(.playing){-webkit-overflow-scrolling:touch}
+</style>
+<style id="tos-theme">
+:root{
+  --tos-accent:#2bffea;
+  --tos-accent-2:#ff2bd6;
+  --tos-accent-soft:#2bffea55;
+  --tos-accent-2-soft:#ff2bd655;
+  --tos-warn:#ffe62b;
+  --tos-panel:#0c0820;
+  --tos-ink:#07040f;
+  --tos-text:#e9e4ff;
+  --tos-muted:#b7a8e8;
+  --tos-btn-dark:#2a2540;
+  --tos-backdrop:rgba(3,2,12,.88);
+}
+</style>
+<style id="tos-terms-css">
+#tos-gate,#tos-terms{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--tos-backdrop)}
+#tos-gate[hidden],#tos-terms[hidden]{display:none}
+#tos-gate .gcard{width:100%;max-width:360px;background:var(--tos-panel);color:var(--tos-text);border:2px solid var(--tos-accent);border-radius:14px;padding:22px 20px;box-shadow:0 0 28px var(--tos-accent)55;text-align:center;font:15px/1.5 system-ui,-apple-system,sans-serif}
+#tos-gate h2{margin:0 0 8px;font-size:20px;color:var(--tos-accent)}
+#tos-gate p{margin:0 0 16px}
+#tos-gate .gmsg{color:var(--tos-warn);font-weight:600;min-height:0}
+#tos-gate .gmsg:empty{display:none}
+#tos-gate .gbtns{display:flex;flex-direction:column;gap:10px}
+#tos-gate button,#tos-terms button{border:0;border-radius:10px;padding:11px 14px;font:700 15px system-ui,sans-serif;cursor:pointer}
+#tos-gate .gaccept{background:var(--tos-accent);color:var(--tos-ink)}
+#tos-gate .gread{background:transparent;color:var(--tos-accent);border:1px solid var(--tos-accent)}
+#tos-gate .gdecline{background:var(--tos-btn-dark);color:var(--tos-text);border:1px solid var(--tos-muted)}
+#tos-terms .tbox{position:relative;max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column;background:var(--tos-panel);color:var(--tos-text);border:2px solid var(--tos-accent);border-radius:14px;box-shadow:0 0 28px var(--tos-accent)55;font:15px/1.6 system-ui,-apple-system,sans-serif}
+#tos-terms .thead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--tos-accent)55}
+#tos-terms .thead h2{margin:0;font-size:20px;color:var(--tos-accent)}
+#tos-terms .tscroll{overflow:auto;padding:14px 20px}
+#tos-terms .tfoot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--tos-accent)55}
+#tos-terms .tfoot[hidden]{display:none}
+#tos-terms .tback{background:var(--tos-btn-dark);color:var(--tos-text);border:1px solid var(--tos-muted)}
+#tos-terms .tgaccept{background:var(--tos-accent);color:var(--tos-ink)}
+#tos-terms .tclose{background:var(--tos-accent-2);color:var(--tos-ink)}
+#tos-terms h3{margin:16px 0 6px;font-size:15px;color:var(--tos-accent-2)}
+#tos-terms p,#tos-terms li{margin:0 0 8px;color:var(--tos-text)}
+#tos-terms ul{margin:0 0 8px;padding-left:20px}
+#tos-terms .tsmall{color:var(--tos-muted);font-size:13px}
 </style>
 </head>
 <body><canvas id="bg" aria-hidden="true"></canvas>
@@ -5773,6 +5816,192 @@ if(ar)new MutationObserver(()=>{const o=ar.querySelector('.ov');if(!o||o.dataset
   const sb=document.createElement('button');sb.type='button';sb.className='b o';sb.textContent='📤 Share score';
   sb.onclick=()=>share('I just played '+gm+' on Arcade Rave: '+res+'. Can you beat it?');
   o.append(sb)}).observe(ar,{childList:true,subtree:true});
+})();
+</script>
+<footer id="tos-copyright" style="text-align:center;font:14px/1.7 system-ui,-apple-system,sans-serif;margin:0;padding:4px 16px calc(64px + env(safe-area-inset-bottom,0px));background:transparent;position:relative;z-index:1">
+<p style="margin:0"><span style="background:linear-gradient(transparent 8%,var(--tos-accent) 8%,var(--tos-accent) 92%,transparent 92%);color:var(--tos-ink);padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">© 2026 Moulik Aavula. Arcade Rave and all its content are the property of Moulik Aavula. All rights reserved.</span></p>
+<p style="margin:4px 0 0"><a href="#terms" id="tos-terms-link" role="button" style="cursor:pointer;color:var(--tos-ink);font-weight:700;text-decoration:underline;background:linear-gradient(transparent 8%,var(--tos-accent-2) 8%,var(--tos-accent-2) 92%,transparent 92%);color:var(--tos-ink);padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Terms of Use</a> <span style="background:linear-gradient(transparent 8%,var(--tos-accent) 8%,var(--tos-accent) 92%,transparent 92%);color:var(--tos-ink);padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">· Copying, redistribution or reuse without written permission is prohibited.</span></p>
+</footer>
+
+<div id="tos-gate" hidden role="dialog" aria-modal="true" aria-labelledby="tos-gate-title">
+<div class="gcard">
+<h2 id="tos-gate-title">Welcome to Arcade Rave</h2>
+<p>By playing you agree to our Terms of Use.</p>
+<p class="gmsg" id="tos-gate-msg"></p>
+<div class="gbtns">
+<button type="button" class="gaccept" id="tos-gate-accept">I accept, let me play</button>
+<button type="button" class="gread" id="tos-gate-read">Read the Terms</button>
+<button type="button" class="gdecline" id="tos-gate-decline">I do not accept</button>
+</div>
+</div>
+</div>
+
+<div id="tos-terms" hidden role="dialog" aria-modal="true" aria-labelledby="tos-terms-title">
+<div class="tbox">
+<div class="thead"><h2 id="tos-terms-title">Terms of Use</h2></div>
+<div class="tscroll">
+<p class="tsmall">Arcade Rave · Effective November 29, 2026 · Last updated November 29, 2026</p>
+
+<p>These Terms of Use ("Terms") are a binding agreement between you and Moulik Aavula ("we", "us", "our") about your use of the Arcade Rave website, including all games, pages, graphics, sounds, text, and code made available through it (together, the "Site"). By visiting, playing, or otherwise using the Site, you agree to these Terms and to the privacy information in Section 10. If you do not agree, please do not use the Site.</p>
+
+<h3>1. Definitions</h3>
+<ul>
+<li>"You" means any person who visits or uses the Site.</li>
+<li>"Content" means everything on the Site, including games, game logic, source code, user interface, text, character and item names, graphics, icons, logos, sounds, music, layout, design, and hidden features.</li>
+<li>"Device" means the phone, tablet, computer, console, or other hardware you use to access the Site.</li>
+<li>"Local Data" means information stored in your browser by the Site, as described in Section 10.</li>
+<li>"In-Game Items" means coins, crates, XP, levels, badges, quests, streaks, unlocks, and similar progress features that exist only within the Site.</li>
+</ul>
+
+<h3>2. Eligibility</h3>
+<p>The Site is free for anyone to use, regardless of age. There is no minimum age and no parental permission is required. The Site does not ask for personal information, so it is not designed to collect personal information from anyone, including children. If you are a parent or guardian and believe a child has provided personal information through the Site, contact us using Section 23 so we can review the matter.</p>
+
+<h3>3. Acceptance</h3>
+<p>You accept these Terms when you select "I accept, let me play," or when you continue to use the Site after being shown them. Your acceptance is recorded in your browser's Local Data. If you clear your browser data, use a different browser, or use a different Device, you may be asked to accept these Terms again.</p>
+
+<h3>4. Changes to these Terms</h3>
+<p>We may update these Terms from time to time. When we do, we will change the "Last updated" date at the top of this page. Where a change is material, we may show the Terms again to you so you can review and accept the update. Your continued use of the Site after an update means you accept the updated Terms. If you do not accept an update, you must stop using the Site.</p>
+
+<h3>5. Free to use, no purchases</h3>
+<p>The Site and all of its games are free. There are no paid features, subscriptions, in-app purchases, or advertisements, and no payment is needed to play. In-Game Items are earned by playing. They have no real-world monetary value, cannot be purchased, sold, traded, transferred, or exchanged for money or anything of value, and do not give you any ownership interest in the Site or in any Content. If we ever introduce paid features or advertising, we will update these Terms and give you notice before the change takes effect.</p>
+
+<h3>6. Licence to use the Site</h3>
+<p>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable licence to access the Site and play its games for your own non-commercial entertainment, using a standard web browser on a Device you control. This licence does not give you ownership of any Content. No rights are transferred to you by playing, earning scores, unlocking items, completing challenges, or discovering hidden features.</p>
+
+<h3>7. Ownership and intellectual property</h3>
+<p>The Site and all Content are protected by copyright and other laws. Copyright © 2026 Moulik Aavula. All rights reserved. The Site's name, logos, and the look and feel of the Site are the owner's property. Copyright in the Site and its Content belongs to the owner, and no registration is required for that protection to apply. The Site does not claim to hold any registered trademark. Nothing in these Terms transfers any intellectual property to you. Any third-party trademarks mentioned on the Site belong to their respective owners and are used only for identification.</p>
+
+<h3>8. Acceptable use and restrictions</h3>
+<p>Except where the law expressly allows it despite this restriction, or where we give prior written permission, you must not:</p>
+<ul>
+<li>copy, reproduce, download (other than normal browser caching and the offline storage described in Section 12), republish, mirror, host, or redistribute any part of the Site or Content;</li>
+<li>modify, adapt, translate, decompile, disassemble, reverse engineer, or create derivative works from the games, code, or Content, including by extracting or reusing source code, graphics, sounds, or game logic;</li>
+<li>remove, alter, or obscure any copyright or other proprietary notice;</li>
+<li>sell, rent, lease, sublicense, lend, or otherwise commercially exploit the Site or any Content, including by embedding the games in another product, app, advertisement, or paid service;</li>
+<li>use the names, logos, or branding of the Site in a way that suggests affiliation with or endorsement by us, or that is likely to confuse people about the source of a product;</li>
+<li>use bots, scripts, scrapers, crawlers, automated players, or other automated means to access, play, extract, or collect data from the Site, except ordinary search-engine indexing of public pages;</li>
+<li>attempt to bypass, disable, or interfere with any security, access control, rate limit, or feature of the Site;</li>
+<li>edit, forge, or inject Local Data, or use any unpublished or unauthorised codes, modes, or tools, to gain In-Game Items, scores, or unlocks, or to alter the behaviour of the games;</li>
+<li>introduce viruses, malware, or any code intended to damage, overload, or disrupt the Site or other people's Devices;</li>
+<li>attempt to gain unauthorised access to any part of the Site, its servers, hosting environment, or related systems;</li>
+<li>use the Site for any unlawful, harmful, harassing, hateful, defamatory, or fraudulent purpose, or to impersonate any person or organisation.</li>
+</ul>
+
+<h3>9. Gameplay, scores, and fair play</h3>
+<p>Scores, rankings, badges, and rewards are provided for entertainment. We may verify, correct, reset, or remove any score, ranking, reward, or In-Game Item that we believe was produced by error, glitch, manipulation, cheating, or breach of these Terms. Hidden features, secret items, and discoverable surprises are part of the Site's play experience. We may change, rename, or remove them at any time, and there is no guarantee that any hidden feature will remain available or can be discovered again.</p>
+
+<h3>10. Privacy and Local Data</h3>
+<p>We have designed the Site to collect as little information as possible. This section explains what is stored and where.</p>
+<ul>
+<li><strong>No accounts.</strong> We do not ask you to create an account or provide your email address, phone number, payment details, or government identification.</li>
+<li><strong>What is stored on your Device.</strong> The Site stores Local Data in your browser, using mechanisms such as localStorage. Depending on how you use the Site, this may include: a display name you choose for your profile; game progress; best scores for each game and difficulty; favourites; streaks; daily reward and quest progress; In-Game Items and unlocks; settings such as sound on or off, difficulty, lite mode, and controller mapping; your acceptance of these Terms; and preferences for individual games.</li>
+<li><strong>Local Data stays on your Device.</strong> The games do not send Local Data to our servers. You control this data. You can view or change your settings within the Site, and you can erase all of it at any time by clearing this Site's data in your browser. Doing so resets your progress and may require you to accept these Terms again. Because the data is stored only on your Device, we cannot retrieve, recover, or export it for you.</li>
+<li><strong>Sharing you choose to do.</strong> If you use a share, copy, or challenge feature, the content is sent by your own Device through the sharing method you select, such as your device's share sheet or your clipboard. We do not receive that content unless you send it to us directly.</li>
+<li><strong>Hosting logs.</strong> Like any website, the Site is hosted by Vercel, which may keep standard technical logs, such as IP address, browser type, requested page, and time of access, for security, reliability, and performance. Vercel handles those logs under its own privacy policy.</li>
+<li><strong>Fonts.</strong> The Site loads a font from Google Fonts. When a page loads, Google may receive your IP address and browser information under its own privacy policy.</li>
+<li><strong>No advertising or tracking.</strong> The Site does not currently use advertising networks, third-party analytics, or tracking cookies. If that changes, we will update this Section and, where the law requires, ask for your consent first.</li>
+<li><strong>Your rights.</strong> Depending on applicable law, you may have rights to access, correct, delete, or restrict the use of personal information. Because the Site does not hold personal information about you on its servers, you can exercise most of these rights directly by clearing Local Data. For other requests, contact us using Section 23.</li>
+<li><strong>Security.</strong> No method of storing data is completely secure. You are responsible for keeping your Device and browser secure, including by protecting your Device from other users who can access it.</li>
+</ul>
+
+<h3>11. Device features and permissions</h3>
+<p>Some features may use your Device or browser capabilities, including sound playback, vibration on supported devices, fullscreen mode, your clipboard, your device's native share sheet, and game controllers connected through supported browser interfaces. Your browser or operating system controls these permissions, and you can decline them or change them in your settings. Some features may not work on every Device or browser. Use of these features is optional, and declining them does not stop you from using the Site, although some features may behave differently.</p>
+
+<h3>12. Offline use, installation, and updates</h3>
+<p>The Site may use a service worker and browser caching so that it loads faster and can be used offline. This means parts of the Site, including its files, may be stored on your Device. You may also be able to add the Site to your home screen as an app. When we update the Site, you may need to close and reopen the page, or reload it, to receive the newest version. Stored files are part of the Site and remain subject to these Terms. You can remove stored files through your browser's site data settings.</p>
+
+<h3>13. Shared links and user-generated content</h3>
+<p>Some features may let you create a challenge link, copy text to your clipboard, share a score, or enter a display name. You are responsible for anything you create, enter, or send through the Site. You must not use these features to share or display content that is unlawful, infringing, hateful, sexually explicit, threatening, abusive, defamatory, impersonating, or that violates the rights or privacy of others. We may remove or disable any such content or link without notice. If you share content through the Site, you give us a non-exclusive right to display it on the Site as needed to operate that feature.</p>
+
+<h3>14. Third-party services and links</h3>
+<p>The Site relies on or links to third-party services, including Google Fonts, Vercel hosting, your browser and operating system features, and any websites or social platforms you choose to visit. We do not control those services and are not responsible for their content, availability, security, or practices. Your use of them is governed by their own terms and privacy policies. A link to a third-party site does not mean we endorse it.</p>
+
+<h3>15. Accessibility and compatibility</h3>
+<p>We aim to make the Site usable across many devices, browsers, and accessibility settings, including options such as a lite mode and respect for reduced-motion preferences. We do not guarantee that the Site will work with every Device, browser, operating system, input method, or assistive technology. If you have a specific accessibility need, you may contact us using Section 23 and we will consider reasonable requests, although we do not promise a particular outcome.</p>
+
+<h3>16. Availability and changes to the Site</h3>
+<p>The Site is provided on a best-efforts basis. We may add, change, pause, or remove any game, feature, reward, score, In-Game Item, hidden feature, or Content at any time, with or without notice. We do not guarantee that the Site will be uninterrupted, error-free, secure, compatible with every Device or browser, or that Local Data will never be lost. Scheduled or unscheduled maintenance, browser changes, and changes in third-party services may affect the Site.</p>
+
+<h3>17. Suspension and termination</h3>
+<p>We may suspend or block your access to the Site, in whole or in part, at any time if we believe you have breached these Terms, abused the Site, interfered with other users, or created risk for us or others. You may stop using the Site at any time by ceasing to visit it and, if you wish, clearing its Local Data.</p>
+
+<h3>18. Copyright and infringement complaints</h3>
+<p>If you believe that material on the Site infringes your copyright, send a written notice to us using Section 23. Your notice should include: your name and contact details; identification of the copyrighted work you claim has been infringed; identification of the material on the Site that you say is infringing, with enough detail for us to locate it; a statement that you have a good-faith belief the use is not authorised by you, the copyright owner, or the law; a statement that the information in your notice is accurate and, where applicable, made under penalty of perjury, that you are the copyright owner or are authorised to act on their behalf; and your physical or electronic signature. We will review valid notices and respond as the law requires. Knowingly submitting a false notice may expose you to liability.</p>
+
+<h3>19. Disclaimer of warranties</h3>
+<p>To the fullest extent permitted by law, the Site and all Content are provided "as is" and "as available", without warranties of any kind, whether express, implied, or statutory, including warranties of merchantability, fitness for a particular purpose, title, non-infringement, accuracy, and uninterrupted, secure, or error-free operation.</p>
+
+<h3>20. Limitation of liability</h3>
+<p>To the fullest extent permitted by law, we are not liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or for any loss of data, Local Data, progress, scores, In-Game Items, profits, or goodwill, arising out of or related to your use of or inability to use the Site, even if we were advised of the possibility of such damages. Our total liability for any claim relating to the Site will not exceed the amount you paid us for the Site, which is zero because the Site is free. Some laws do not allow certain limitations, so some of these limits may not apply to you, and nothing in these Terms limits any liability that cannot be limited by law.</p>
+
+<h3>21. Indemnity</h3>
+<p>You agree to defend, indemnify, and hold harmless us from and against any claims, damages, losses, and expenses (including reasonable legal fees) arising out of your breach of these Terms, your misuse of the Site, or content you share through it.</p>
+
+<h3>22. Disputes</h3>
+<p>Before starting any formal proceeding, please contact us and try in good faith to resolve the dispute.</p>
+
+<h3>23. Contact</h3>
+<p>For questions about these Terms, privacy, accessibility, or copyright notices, contact the owner, Moulik Aavula, at the contact details published on this Site.</p>
+
+<h3>24. General</h3>
+<p>These Terms, together with any notice on the Site, are the entire agreement between you and us about the Site and supersede any earlier understanding on the same subject. If any provision is found unenforceable, the remaining provisions will continue in full force and the unenforceable provision will be interpreted to the closest lawful effect. Our failure to enforce any provision is not a waiver of that provision. You may not assign or transfer these Terms. We may assign them to a successor who takes over the Site. Headings are for convenience only.</p>
+
+<p class="tsmall">Survival: Sections 8, 10, 13, and 17 through 24 continue to apply after you stop using the Site.</p>
+</div>
+<div class="tfoot" id="tos-terms-foot-read">
+<button type="button" class="tclose" id="tos-terms-close">Close</button>
+</div>
+<div class="tfoot" id="tos-terms-foot-gate" hidden>
+<button type="button" class="tback" id="tos-terms-back">Back</button>
+<button type="button" class="tgaccept" id="tos-terms-accept">I accept, let me play</button>
+</div>
+</div>
+</div>
+
+<script id="tos-terms-script">
+(function(){
+  var KEY='arcaderave-terms-accepted-v1';
+  var gate=document.getElementById('tos-gate');
+  var msg=document.getElementById('tos-gate-msg');
+  var gAccept=document.getElementById('tos-gate-accept');
+  var gRead=document.getElementById('tos-gate-read');
+  var gDecline=document.getElementById('tos-gate-decline');
+  var terms=document.getElementById('tos-terms');
+  var link=document.getElementById('tos-terms-link');
+  var footRead=document.getElementById('tos-terms-foot-read');
+  var footGate=document.getElementById('tos-terms-foot-gate');
+  var tClose=document.getElementById('tos-terms-close');
+  var tBack=document.getElementById('tos-terms-back');
+  var tAccept=document.getElementById('tos-terms-accept');
+  if(!gate||!terms)return;
+  var fromGate=false;
+  function accepted(){try{return localStorage.getItem(KEY)==='yes'}catch(e){return false}}
+  function remember(){try{localStorage.setItem(KEY,'yes')}catch(e){}}
+  function hideAll(){gate.hidden=true;terms.hidden=true;}
+  function showGate(){terms.hidden=true;gate.hidden=false;gAccept.focus();}
+  function readTerms(gateMode){
+    fromGate=gateMode;
+    gate.hidden=true;
+    footRead.hidden=gateMode;
+    footGate.hidden=!gateMode;
+    terms.hidden=false;
+    (gateMode?tBack:tClose).focus();
+    var sc=terms.querySelector('.tscroll');if(sc)sc.scrollTop=0;
+  }
+  function accept(){remember();hideAll();}
+  if(!accepted()){showGate();}
+  if(link)link.addEventListener('click',function(e){e.preventDefault();readTerms(false);});
+  gAccept.addEventListener('click',accept);
+  gRead.addEventListener('click',function(){readTerms(true);});
+  gDecline.addEventListener('click',function(){msg.textContent='You need to accept the Terms of Use to play.';gAccept.focus();});
+  tAccept.addEventListener('click',accept);
+  tBack.addEventListener('click',showGate);
+  tClose.addEventListener('click',function(){terms.hidden=true;});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(!terms.hidden&&!fromGate)terms.hidden=true;
+    else if(!terms.hidden&&fromGate)showGate();
+  });
 })();
 </script>
 </body></html>
