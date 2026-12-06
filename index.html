@@ -578,6 +578,20 @@ a#tos-terms-link{color:var(--ink,#f1f2ff)!important;text-decoration-color:rgba(2
 #daily-btn:not(:disabled):hover{background:rgba(255,230,43,.12)!important}
 #arc-streak{padding:6px 12px}
 small[style*="backdrop-filter"]{font:700 12px system-ui,sans-serif!important;color:#e8e0ff!important;background:rgba(18,10,36,.88)!important;border:1.5px solid #9d6bff!important;border-radius:999px!important;padding:6px 12px!important;box-shadow:0 0 12px rgba(157,107,255,.3)!important;display:inline-block}
+/* chess: board and side panel sit together in one centered group (no empty side column) */
+@media (min-width:961px){
+.chwrap{grid-template-columns:minmax(0,min(740px,calc(100dvh - 40px))) minmax(250px,300px);column-gap:24px;justify-content:center;align-items:start}
+.chwrap>.chgame:not(.chpn){grid-column:1;grid-row:1}
+.chwrap>.chpn{grid-column:2;grid-row:1;justify-self:stretch;width:100%!important;max-width:300px}
+}
+/* chess side panel: action buttons wrap cleanly instead of overlapping */
+.chpn .chact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chpn .chact>.chmini{flex:0 0 40px;width:40px;height:40px;min-width:0}
+.chpn .chact>.chmini[data-a="undo"]{order:1}
+.chpn .chact>.chmini[data-a="view"]{order:2}
+.chpn .chact>.chmini[data-a="new"]{order:3}
+.chpn .chact .chnav{order:4;display:flex;gap:4px;flex:1 1 100%}
+.chpn .chact .chnav .chmini{flex:1 1 0;width:auto;min-width:0}
 @media(max-width:960px) and (orientation:portrait){.chwrap>.chpn{max-width:420px}}
 </style>
 <style id="arc-end-css">
